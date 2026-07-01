@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Astraeus-9: Procedural Asteroid Miner</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- The 3D Canvas will be injected into #app -->
+    <div id="app"></div>
+
+    <!-- Neon Cyberpunk HUD Overlay -->
+    <div id="hud">
+      <!-- Top Bar -->
+      <header class="top-bar glass">
+        <div class="logo">
+          <span class="glitch" data-text="ASTRAEUS-9">ASTRAEUS-9</span>
+          <span class="subtitle">SPHERICAL COLONY MGR</span>
+        </div>
+        <div class="stats">
+          <div class="stat-box" id="stat-he3">
+            <span class="label">HELIUM-3</span>
+            <span class="value cyan-text"><span id="he3-val">100</span> <span class="unit">He3</span></span>
+          </div>
+          <div class="stat-box" id="stat-power">
+            <span class="label">POWER GRID</span>
+            <span class="value magenta-text"><span id="power-val">20</span><span class="divider">/</span><span id="power-max">20</span> <span class="unit">MW</span></span>
+          </div>
+          <div class="stat-box" id="stat-drones">
+            <span class="label">DRONES</span>
+            <span class="value green-text"><span id="drone-val">3</span><span class="divider">/</span><span id="drone-max">10</span> <span class="unit">ACTV</span></span>
+          </div>
+          <button id="btn-toggle-hud" class="top-bar-btn" title="Toggle HUD (H)">🎛️ COLLAPSE HUD</button>
+          <button id="btn-toggle-music" class="top-bar-btn audio-toggle active" title="Toggle Music">🎵 MUSIC</button>
+          <button id="btn-toggle-sfx" class="top-bar-btn audio-toggle active" title="Toggle Sound Effects">🔊 SFX</button>
+        </div>
+      </header>
+
+      <!-- Sidebar Build Panel -->
+      <aside class="build-panel glass" id="build-panel">
+        <h2 class="panel-header-clickable" id="hdr-build">CONSTRUCTION DECK <span class="chevron">▼</span></h2>
+        <div class="build-grid">
+          <button class="build-btn" id="btn-solar" title="Generates +10 MW power. Requires 50 He3.">
+            <div class="btn-icon">⚡</div>
+            <div class="btn-info">
+              <span class="btn-title">Solar Array</span>
+              <span class="btn-cost">50 He3</span>
+            </div>
+          </button>
+          <button class="build-btn" id="btn-radar" title="Reveals crystal nodes. Requires 100 He3.">
+            <div class="btn-icon">📡</div>
+            <div class="btn-info">
+              <span class="btn-title">Radar Dome</span>
+              <span class="btn-cost">100 He3</span>
+            </div>
+          </button>
+          <button class="build-btn" id="btn-fabricator" title="Spawns additional drones. Requires 150 He3.">
+            <div class="btn-icon">🏭</div>
+            <div class="btn-info">
+              <span class="btn-title">Drone Fab</span>
+              <span class="btn-cost">150 He3</span>
+            </div>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Sidebar Drone Roster Panel -->
+      <aside class="roster-panel glass" id="roster-panel">
+        <h2 class="panel-header-clickable" id="hdr-roster">COLONY ROSTER <span class="chevron">▼</span></h2>
+        <div class="roster-list" id="roster-list">
+          <!-- Populated dynamically by main.js -->
+        </div>
+      </aside>
+
+      <!-- Bottom Details Panel -->
+      <footer class="details-panel glass" id="details-panel">
+        <div class="panel-header panel-header-clickable" id="hdr-details">SELECTION METRICS <span class="chevron">▼</span></div>
+        <div class="details-body" id="details-body">
+          <div id="selection-details">
+            <div class="panel-header">NO SELECTION</div>
+            <p class="panel-desc">Left-click and drag a box or single click to select spider drones. Right-click on the asteroid to command them to pathfind, mine, or deposit resources.</p>
+          </div>
+          <div id="action-deck" class="hidden">
+            <button class="action-btn" id="btn-spawn-drone">FABRICATE DRONE (30 He3)</button>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Left controls tips -->
+      <div class="controls-overlay glass" id="controls-panel">
+        <h3 class="panel-header-clickable" id="hdr-controls">CONTROLS <span class="chevron">▼</span></h3>
+        <ul id="body-controls">
+          <li><span class="key">DRAG</span> Orbit camera</li>
+          <li><span class="key">W A S D</span> Keyboard Orbit</li>
+          <li><span class="key">R-DRAG</span> Pan camera target</li>
+          <li><span class="key">SCROLL</span> Zoom camera</li>
+          <li><span class="key">L-CLICK</span> Select Spider-drones</li>
+          <li><span class="key">BOX-SELECT</span> Click-and-drag box</li>
+          <li><span class="key">R-CLICK</span> Move / Mine / Deliver</li>
+        </ul>
+      </div>
+
+      <!-- Building placement guide -->
+      <div id="placement-guide" class="placement-guide hidden">
+        <span>PLACING STRUCTURE: <b id="placing-structure-name">Solar Array</b></span>
+        <span class="tip">Click on asteroid to place. Press ESC to cancel.</span>
+      </div>
+
+      <!-- Log / Notification Area -->
+      <div id="log-panel" class="log-panel">
+        <div class="log-entry system">SYSTEM ONLINE. Lander deployed at North Pole.</div>
+      </div>
+    </div>
+
+    <!-- WebGL Render Canvas Mount and Scripts -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
